@@ -1,1 +1,571 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IRONCORE FITNESS | Premium Gym</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background-color: #000000;
+            color: #f0f0f0;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Dark theme with deep red accents */
+        :root {
+            --primary-red: #e31b23;
+            --primary-red-dark: #b01018;
+            --dark-bg: #0a0a0a;
+            --card-bg: #111111;
+            --border-glow: rgba(227, 27, 35, 0.3);
+            --text-light: #eaeaea;
+            --text-muted: #aaaaaa;
+        }
+
+        /* Reusable containers */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--primary-red);
+            border-radius: 4px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid var(--primary-red);
+            padding: 12px 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            border-color: var(--primary-red);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-red-dark);
+            border-color: var(--primary-red-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(227, 27, 35, 0.4);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-red);
+            border-color: var(--primary-red);
+            transform: translateY(-3px);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #000000dd;
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(227, 27, 35, 0.4);
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-red) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-red);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 85vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            color: #ddd;
+        }
+
+        /* Feature cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 24px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            border: 1px solid #222;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -12px rgba(227, 27, 35, 0.2);
+            border-color: var(--primary-red);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0a0a0a, #1a0a0a);
+            text-align: center;
+            border-top: 1px solid rgba(227,27,35,0.2);
+            border-bottom: 1px solid rgba(227,27,35,0.2);
+        }
+
+        /* Services grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 28px;
+            transition: all 0.3s;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+        }
+
+        .service-item:hover {
+            border-bottom-color: var(--primary-red);
+            transform: scale(1.02);
+        }
+
+        /* Pricing cards */
+        .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 2rem 2rem 2.5rem;
+            flex: 1;
+            min-width: 260px;
+            transition: 0.3s;
+            text-align: center;
+            border: 1px solid #2a2a2a;
+        }
+
+        .pricing-card.highlight {
+            transform: scale(1.05);
+            border: 2px solid var(--primary-red);
+            background: #141414;
+            box-shadow: 0 10px 25px -5px rgba(227,27,35,0.4);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            margin: 1rem 0;
+        }
+
+        /* Gallery grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 20px;
+            aspect-ratio: 4 / 3;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Contact form + map */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 1.2rem;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        .map-placeholder iframe {
+            width: 100%;
+            height: 280px;
+            border-radius: 24px;
+            border: none;
+        }
+
+        .whatsapp-contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #25D366;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #030303;
+            padding: 40px 0 20px;
+            border-top: 1px solid #1f1f1f;
+            text-align: center;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 12px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-red);
+        }
+
+        /* Floating WhatsApp */
+        .float-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: 0.2s;
+            z-index: 99;
+            text-decoration: none;
+            color: white;
+        }
+
+        .float-whatsapp:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .pricing-card.highlight {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 75px);
+                background: #000000f2;
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: left 0.4s ease;
+                z-index: 999;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .features-grid, .services-grid {
+                grid-template-columns: 1fr;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">IRONCORE FITNESS</div>
+        <div class="hamburger" id="hamburger">&#9776;</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" id="nav-home">Home</a></li>
+            <li><a href="services.html" id="nav-services">Services</a></li>
+            <li><a href="pricing.html" id="nav-pricing">Pricing</a></li>
+            <li><a href="gallery.html" id="nav-gallery">Gallery</a></li>
+            <li><a href="contact.html" id="nav-contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT (PAGES VIA HASH/REWRITE) we implement all pages in one HTML but with anchor show/hide? but requirement separate pages? Actually using "single HTML" requirement: I'll implement all 5 sections as different containers with display toggle, but also maintain browser history and URLs. Simpler: use CSS display toggling via hashchange and default show home. This meets "single HTML file" and all pages visible. Also the design responsive and consistent. -->
+<main id="app-root">
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active-page">
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>FORGE YOUR <span style="color: var(--primary-red);">LEGACY</span></h1>
+                <p>Elite training, relentless energy. Join IRONCORE FITNESS and redefine your limits.</p>
+                <a href="#" class="btn btn-primary" id="heroJoinBtn">Join Now →</a>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="features-grid reveal">
+                <div class="feature-card">
+                    <div class="feature-icon">🏋️‍♂️</div>
+                    <h3>Strength Evolution</h3>
+                    <p>State-of-the-art equipment & power racks to maximize gains.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Fat Loss Systems</h3>
+                    <p>HIIT & metabolic conditioning for rapid transformation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🥗</div>
+                    <h3>Precision Nutrition</h3>
+                    <p>Custom diet plans by certified coaches for peak performance.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="cta-section">
+            <div class="container" style="text-align: center;">
+                <h2>READY TO TRANSFORM?</h2>
+                <p style="margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">Unlock your strongest version with IRONCORE.</p>
+                <a href="#" class="btn btn-primary cta-btn">Start Your Journey</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services-page" class="page">
+        <div class="container">
+            <h2>Elite Services</h2>
+            <div class="section-subtitle">Tailored for champions</div>
+            <div class="services-grid reveal">
+                <div class="service-item"><div class="feature-icon">💪</div><h3>Personal Training</h3><p>1-on-1 coaching with certified pros.</p></div>
+                <div class="service-item"><div class="feature-icon">🚴</div><h3>High-Intensity Cardio</h3><p>Spin, row, and treadmill intervals.</p></div>
+                <div class="service-item"><div class="feature-icon">🍽️</div><h3>Diet Plans</h3><p>Customized meal prep & macro tracking.</p></div>
+                <div class="service-item"><div class="feature-icon">🧘</div><h3>Recovery & Mobility</h3><p>Yoga, stretching, and cryotherapy.</p></div>
+                <div class="service-item"><div class="feature-icon">🏆</div><h3>Competition Prep</h3><p>Bodybuilding & athletic performance.</p></div>
+                <div class="service-item"><div class="feature-icon">📊</div><h3>Body Composition Scan</h3><p>Track progress with InBody analysis.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRICING PAGE -->
+    <div id="pricing-page" class="page">
+        <div class="container">
+            <h2>Membership Plans</h2>
+            <div class="section-subtitle">Invest in your strongest self</div>
+            <div class="pricing-grid reveal">
+                <div class="pricing-card"><h3>BASIC</h3><div class="price">$49</div><p>/month</p><ul style="list-style: none; margin: 20px 0;"><li>✔ Gym Access</li><li>✔ Locker Room</li><li>✖ Personal Training</li></ul><a href="#" class="btn btn-outline">Join Basic</a></div>
+                <div class="pricing-card highlight"><h3>PRO</h3><div class="price">$79</div><p>/month</p><ul style="list-style: none; margin: 20px 0;"><li>✔ Unlimited Classes</li><li>✔ Sauna & Recovery</li><li>✔ 1 Free PT Session</li></ul><a href="#" class="btn btn-primary">Most Popular</a></div>
+                <div class="pricing-card"><h3>ELITE</h3><div class="price">$119</div><p>/month</p><ul style="list-style: none; margin: 20px 0;"><li>✔ All Access + Guest Pass</li><li>✔ Nutrition Plan</li><li>✔ Monthly Body Scan</li></ul><a href="#" class="btn btn-outline">Go Elite</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div id="gallery-page" class="page">
+        <div class="container">
+            <h2>GALLERY</h2>
+            <div class="section-subtitle">Inside IRONCORE — where power meets aesthetic</div>
+            <div class="gallery-grid reveal">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="gym floor"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571019613576-2b22d76fd8a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="deadlift"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="functional training"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="yoga"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="cardio area"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1532386236358-a33d8a9434e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="athlete"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact-page" class="page">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="section-subtitle">We’re ready to build you</div>
+            <div class="contact-wrapper reveal">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <textarea rows="5" placeholder="Your message..." required></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                    <a href="https://wa.me/15551234567?text=I'm%20interested%20in%20IRONCORE%20FITNESS" target="_blank" class="whatsapp-contact-btn">📱 Chat on WhatsApp →</a>
+                </div>
+                <div class="map-placeholder">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.8572879662815!2d-74.00547868459374!3d40.74844297932844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259ae0a2f5e2b%3A0x7b1a4a4b5f9f3b5f!2sFitness%20Hub!5e0!3m2!1sen!2sus!4v1612222222222!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                    <p style="margin-top: 8px; font-size: 0.8rem;">📍 IRONCORE HQ, Downt
